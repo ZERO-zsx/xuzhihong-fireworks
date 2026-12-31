@@ -4,7 +4,7 @@
 
 ## 在线观看
 
-（GitHub Pages 链接部署后填在这里）
+https://zero-zsx.github.io/xuzhihong-fireworks/
 
 ## 本地打开
 
