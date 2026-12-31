@@ -4,7 +4,9 @@
 
 ## 在线观看
 
-https://zero-zsx.github.io/xuzhihong-fireworks/
+国内访问（推荐）：https://env-d4glscao7caab50ac-1592336717.tcloudbaseapp.com/
+
+备用（GitHub Pages，海外线路）：https://zero-zsx.github.io/xuzhihong-fireworks/
 
 ## 本地打开
 
