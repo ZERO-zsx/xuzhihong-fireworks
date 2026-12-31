@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>徐志红</title>
+<title>烟花秀</title>
 <style>
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#050a1e;}
   #app{position:fixed;inset:0;}
@@ -55,9 +55,9 @@
 <body>
 <div id="app"></div>
 <div id="loading">
-  <h1>正在点亮烟花</h1>
+  <h1>烟花秀</h1>
   <div id="bar-wrap"><div id="bar"></div></div>
-  <div id="pct">加载中…</div>
+  <div id="pct">正在点亮烟花…</div>
 </div>
 <div id="hint">点按放烟花 · 拖动环视 · 长按爱心 · WASD/摇杆移动人物</div>
 <div id="joy"><div id="joy-knob"></div></div>
@@ -405,7 +405,7 @@ function updateGirl(dt){
 
 async function loadModel() {
   try {
-    pct.textContent = '解压模型中…';
+    pct.textContent = '正在点亮烟花…';
     bar.style.width = '30%';
     const bin = atob(MODEL_B64.replace(/\s+/g, ''));
     const bytes = new Uint8Array(bin.length);
@@ -414,7 +414,7 @@ async function loadModel() {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     const buf = await new Response(stream).arrayBuffer();
     bar.style.width = '80%';
-    pct.textContent = '解析模型中…';
+    pct.textContent = '正在点亮烟花…';
     const loader = new GLTFLoader();
     loader.parse(buf, '', (gltf) => {
       scene.add(gltf.scene);
