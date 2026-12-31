@@ -65,7 +65,7 @@
 
 <div id="intro"><h2>TO徐志红</h2><small>点一下，开始看烟花</small></div>
 <div class="chip" id="btn-finale">终场</div>
-<div id="gala"><video id="gala-video" src="fw_gala.mp4" poster="fw_poster.jpg" playsinline preload="metadata"></video></div>
+<div id="gala"><video id="gala-video" poster="fw_poster.jpg" playsinline preload="auto"></video></div>
 <div id="gala-bar"><button id="btn-replay">再看一次</button><button id="btn-back">回去放烟花</button></div>
 <div id="card"><div class="box"><h1>TO徐志红：</h1><p>新岁启封，愿你所行皆坦途，所愿皆所得；<br>目光所及，皆是欢喜；心之所向，皆有回响。<br>新年快乐，岁岁安康！</p><button id="btn-card-back">继续看烟花</button></div></div>
 <script type="module">
@@ -439,6 +439,8 @@ loadModel();
 const COLORS=[0xffc766,0xff5f8f,0x7fc4ff,0xfff1d6]; // 金/玫瑰/冰蓝/暖白
 const intro=document.getElementById('intro'),card=document.getElementById('card');
 const gala=document.getElementById('gala'),galaVideo=document.getElementById('gala-video'),galaBar=document.getElementById('gala-bar');
+// CloudBase 默认域名会给视频加 Content-Disposition: attachment，直接 src 无法播放；改用 fetch 取 blob 再播
+fetch('fw_gala.mp4').then(r=>r.blob()).then(b=>{galaVideo.src=URL.createObjectURL(b);}).catch(()=>{galaVideo.src='fw_gala.mp4';});
 let started=false,autoTimer=null,tapTimes=[],finaleDone=false,finaleActive=false;
 let AC=null;
 function audio(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
@@ -524,7 +526,9 @@ function webFinale(){
   setTimeout(()=>{if(!window._wishShown){window._wishShown=true;(window._wishShown||(window._wishShown=true,card.classList.add('show')));}finaleActive=false;},8200); // 祝福字只在终局秀后弹
 }
 function playGala(){
-  if(finaleActive)return;finaleActive=true;
+  if(finaleActive)return;
+  if(!galaVideo.src){setTimeout(playGala,200);return;}
+  finaleActive=true;
   startShow();audio();finaleDone=false;
   gala.classList.add('show');galaBar.classList.add('show');
   galaVideo.currentTime=0;
