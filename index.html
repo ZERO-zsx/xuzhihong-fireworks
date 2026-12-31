@@ -518,7 +518,7 @@ function startShow(){
 }
 intro.addEventListener('pointerdown',e=>{e.preventDefault();startShow();});
 function webFinale(){
-  if(finaleActive)return;finaleActive=true;startShow();
+  if(finaleActive)return;finaleActive=true;window._wishShown=false;startShow();
   gala.classList.remove('show');galaBar.classList.remove('show');
   for(let i=0;i<9;i++)setTimeout(()=>launch({x:-32+i*8,y:32+(i%3)*6,z:-70}),i*260);
   setTimeout(()=>launch({x:0,y:40,z:-74,type:'heart',color:0xff5f8f}),2400);
@@ -529,16 +529,21 @@ function playGala(){
   if(finaleActive)return;
   if(!galaVideo.src){setTimeout(playGala,200);return;}
   finaleActive=true;
+  window._wishShown=false;
   startShow();audio();finaleDone=false;
+  card.classList.remove('show');
   gala.classList.add('show');galaBar.classList.add('show');
   galaVideo.currentTime=0;
-  const pr=galaVideo.play();if(pr)pr.catch(()=>{finaleActive=false;webFinale();});
+  clearTimeout(window._galaFallback);
+  const dur=(isFinite(galaVideo.duration)&&galaVideo.duration>0?galaVideo.duration:24);
+  window._galaFallback=setTimeout(()=>{if(gala.classList.contains('show')){gala.classList.remove('show');galaBar.classList.remove('show');window._wishShown=true;card.classList.add('show');finaleActive=false;}},(dur+2)*1000);
+  const pr=galaVideo.play();if(pr)pr.catch(()=>{clearTimeout(window._galaFallback);finaleActive=false;webFinale();});
 }
-galaVideo.addEventListener('error',()=>{if(gala.classList.contains('show')){finaleActive=false;webFinale();}},true);
-galaVideo.addEventListener('ended',()=>{gala.classList.remove('show');galaBar.classList.remove('show');(window._wishShown||(window._wishShown=true,card.classList.add('show')));finaleActive=false;}); // 祝福字只在终场视频结束后弹
+galaVideo.addEventListener('error',()=>{clearTimeout(window._galaFallback);if(gala.classList.contains('show')){finaleActive=false;webFinale();}},true);
+galaVideo.addEventListener('ended',()=>{clearTimeout(window._galaFallback);gala.classList.remove('show');galaBar.classList.remove('show');window._wishShown=true;card.classList.add('show');finaleActive=false;}); // 祝福字只在终场视频结束后弹
 document.getElementById('btn-finale').addEventListener('click',playGala);
 document.getElementById('btn-replay').addEventListener('click',playGala);
-document.getElementById('btn-back').addEventListener('click',()=>{galaVideo.pause();gala.classList.remove('show');galaBar.classList.remove('show');finaleActive=false;});
+document.getElementById('btn-back').addEventListener('click',()=>{clearTimeout(window._galaFallback);galaVideo.pause();gala.classList.remove('show');galaBar.classList.remove('show');finaleActive=false;});
 document.getElementById('btn-card-back').addEventListener('click',()=>card.classList.remove('show'));
 // 短按放烟花 / 拖动环视 / 长按爱心
 let pDown=null,longTimer=null,longFired=false;
